@@ -206,7 +206,7 @@ MonoBehaviour:
   isPowerUp: 0
   isFrostBomb: 0
   explosionRadius: 3.5
-  frostNovaEffectPrefab: {fileID: 0}
+  frostNovaEffectPrefab: {fileID: 3307429884899108458, guid: c6cac1827c8e64b7e884b723618ceac0, type: 3}
   hitEffectPrefab: {fileID: 3307429884899108458, guid: 0186085338ca040249022fda85498159, type: 3}
   powerUpEffectPrefab: {fileID: 9059545166873477466, guid: 2353a76be5dfc4da789bd92774391fa7, type: 3}
   customHitSound: {fileID: 8300000, guid: 9bcdf4ab749844e66ba9f66cea3d2cf0, type: 3}
