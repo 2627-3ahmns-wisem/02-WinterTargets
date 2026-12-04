@@ -441,6 +441,23 @@ public class GameManager : MonoBehaviour
 
 
 
+     public void QuitGame()
+    {
+        Debug.Log("Spiel wird beendet!");
+
+        #if UNITY_EDITOR
+            // Beendet den Play-Modus direkt im Unity-Editor zum Testen
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            // Schließt das fertig gebaute Spiel (Windows, Mac, etc.)
+            Application.Quit();
+        #endif
+    }
+
+
+
+
+
 
     private void UpdateHighScoreUI()
     {
@@ -544,12 +561,21 @@ public class GameManager : MonoBehaviour
     if (audioSource != null)
     {
         if (bossHitSound != null)
-            audioSource.PlayOneShot(bossHitSound);
+            audioSource.PlayOneShot(hitSound);
         else if (hitSound != null)
             audioSource.PlayOneShot(hitSound);
     }
 
     Debug.Log($"Boss getroffen! Verbleibende Lebenspunkte: {remainingHealth}/{maxHealth}");
+}
+
+
+    public void PlayBossDefeatSound()
+{
+    if (audioSource != null && bossHitSound != null)
+    {
+        audioSource.PlayOneShot(bossHitSound);
+    }
 }
 
     private void SpawnBoss()

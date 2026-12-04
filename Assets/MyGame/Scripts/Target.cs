@@ -154,6 +154,7 @@ public class Target : MonoBehaviour
                 gameManager.IncrementScore(points);
                 if (isBoss)
                 {
+                    gameManager.PlayBossDefeatSound(); // <--- NEU: Sound nur beim 3. (letzten) Treffer!
                     Debug.Log("BOSS BESIEGT! Endgültiger Abschuss!");
                 }
             }
