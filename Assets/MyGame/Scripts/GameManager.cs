@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     public AudioClip hitSound;
     public AudioClip powerUpSound;
     public AudioClip bossHitSound;
+    public AudioClip frostBombSound;
     public AudioClip backgroundMusic;    // NEU: Hintergrundmusik-Clip
     public Slider volumeSlider;          // NEU: UI-Slider (0.0 bis 1.0)
     public Toggle muteToggle;            // NEU: Optionaler Mute-Schalter (Stumm)
@@ -308,11 +309,11 @@ public class GameManager : MonoBehaviour
         UpdateComboUI();
     }
 
-    public void IncrementScore(int points)
+    public void IncrementScore(int points, bool playSound = true)
     {
         if (isGameOver) return;
 
-        if (audioSource != null && hitSound != null)
+        if (playSound && audioSource != null && hitSound != null)
             audioSource.PlayOneShot(hitSound);
 
         RegisterHit();
@@ -577,6 +578,32 @@ public class GameManager : MonoBehaviour
         audioSource.PlayOneShot(bossHitSound);
     }
 }
+
+
+
+   public void PlayCustomSound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
+    }
+
+
+
+
+public void PlayFrostBombSound()
+{
+    if (audioSource != null && frostBombSound != null)
+    {
+        audioSource.PlayOneShot(frostBombSound);
+    }
+}
+
+
+
+
+
 
     private void SpawnBoss()
     {

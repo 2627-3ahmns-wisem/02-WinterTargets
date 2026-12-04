@@ -25,8 +25,8 @@ public class Target : MonoBehaviour
 
     [Header("Effekte")]
     public GameObject hitEffectPrefab;  // Kleiner Effekt bei normalem Treffer
-    public GameObject powerUpEffectPrefab;      // Effekt 2: Goldener Effekt bei Power-up-Treffer
-     
+    public GameObject powerUpEffectPrefab;  
+    public AudioClip customHitSound;
 
 
 
@@ -151,10 +151,16 @@ public class Target : MonoBehaviour
             }
             else
             {
-                gameManager.IncrementScore(points);
+                if (customHitSound != null)
+                {
+                    gameManager.PlayCustomSound(customHitSound);
+                }
+
+                gameManager.IncrementScore(points, customHitSound == null);
+
                 if (isBoss)
                 {
-                    gameManager.PlayBossDefeatSound(); // <--- NEU: Sound nur beim 3. (letzten) Treffer!
+                    gameManager.PlayBossDefeatSound();
                     Debug.Log("BOSS BESIEGT! Endgültiger Abschuss!");
                 }
             }
@@ -248,6 +254,20 @@ public class Target : MonoBehaviour
                 // Normale Ziele werden zerstört, Boss-Ziele nehmen 1 Schaden
                 otherTarget.TakeHit();
             }
+
+
+
+             if (gameManager != null)
+        {
+            gameManager.PlayFrostBombSound();
+        }
+
+        // 1. Sichtbaren Eis-Effekt auslösen
+        if (frostNovaEffectPrefab != null)
+        {
+            GameObject nova = Instantiate(frostNovaEffectPrefab, transform.position, Quaternion.identity);
+            Destroy(nova, 1.5f);
+        }
         }
 
         Debug.Log($"[Frost-Bombe] Kettenreaktion ausgelöst! {affectedTargets} umliegende Ziele getroffen.");

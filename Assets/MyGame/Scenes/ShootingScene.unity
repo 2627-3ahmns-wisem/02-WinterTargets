@@ -1275,7 +1275,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 370, y: -224}
+  m_AnchoredPosition: {x: 329.00003, y: 99.99997}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &808351930
@@ -2262,6 +2262,7 @@ MonoBehaviour:
   hitSound: {fileID: 8300000, guid: b387ac8c693294ae99d7afec84e3fe8c, type: 3}
   powerUpSound: {fileID: 8300000, guid: b0b472470d06440a6af06baab4ee9c40, type: 3}
   bossHitSound: {fileID: 8300000, guid: 7118dc34980914fd591c1c327cc4d604, type: 3}
+  frostBombSound: {fileID: 8300000, guid: 9bcdf4ab749844e66ba9f66cea3d2cf0, type: 3}
   backgroundMusic: {fileID: 8300000, guid: ce47f9953475b4b61b87b7cf8d79fb90, type: 3}
   volumeSlider: {fileID: 1041147625}
   muteToggle: {fileID: 514101777}
