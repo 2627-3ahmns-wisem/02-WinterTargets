@@ -13,3 +13,5 @@
 *.user
 *.unityproj
 .DS_Store
+!docs/Build/
+!docs/Build/**
